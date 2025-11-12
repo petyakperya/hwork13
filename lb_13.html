@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Простые анимации на jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    .box {
+      width: 100px;
+      height: 100px;
+      background: #007bff;
+      margin: 20px 0;
+      position: relative;
+    }
+    #text {
+      font-size: 24px;
+      margin-top: 20px;
+    }
+    .controls {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>1. Анимация прямоугольника</h2>
+  <div class="controls">
+    Цвет: <input type="color" id="colorPicker" value="#007bff">
+    Скорость:
+    <select id="speedBox">
+      <option value="400">Быстро</option>
+      <option value="800" selected>Средне</option>
+      <option value="1500">Медленно</option>
+    </select>
+    <button id="animateBox">Анимировать</button>
+  </div>
+  <div class="box" id="box"></div>
+
+  <h2>2. Анимация текста</h2>
+  <div class="controls">
+    Текст: <input type="text" id="userText" placeholder="Введите текст">
+    Скорость:
+    <select id="speedText">
+      <option value="300">Быстро</option>
+      <option value="800" selected>Средне</option>
+      <option value="1500">Медленно</option>
+    </select>
+    <button id="animateText">Анимировать</button>
+  </div>
+  <div id="text">Ваш текст появится здесь</div>
+
+  <script>
+    $(function() {
+      $("#animateBox").click(function() {
+        const color = $("#colorPicker").val();
+        const speed = parseInt($("#speedBox").val());
+        const $box = $("#box");
+
+        $box.css("background-color", color);
+
+        $box.animate({
+          width: "200px",
+          height: "200px",
+          opacity: 0.5,
+          left: "+=50"
+        }, speed)
+        .animate({
+          width: "100px",
+          height: "100px",
+          opacity: 1,
+          left: "-=50"
+        }, speed);
+      });
+
+      $("#animateText").click(function() {
+        const text = $("#userText").val() || "Привет, мир!";
+        const speed = parseInt($("#speedText").val());
+        const $t = $("#text");
+
+        $t.text(text);
+
+        $t.animate({ fontSize: "48px" }, speed)
+          .animate({ fontSize: "24px" }, speed);
+      });
+    });
+  </script>
+</body>
+</html>
